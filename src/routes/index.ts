@@ -1,5 +1,5 @@
 
-import tenantRoutes from "./tenantRoute";
+import tenantRoutes from "./globalConfigRoutes";
 
 import { FastifyInstance } from "fastify";
 
