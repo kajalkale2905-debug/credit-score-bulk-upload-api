@@ -1,17 +1,16 @@
 import { Sequelize } from 'sequelize';
-import { databaseConfig }from '../config/db';
-
+import { databaseConfig } from '../config/db'; 
 const sequelize = new Sequelize(
-  databaseConfig.config.database ?? '',
-  databaseConfig.config.user ?? '',
-  databaseConfig.config.password,
+  databaseConfig.database ?? '', 
+  databaseConfig.user ?? '',
+  databaseConfig.password, 
   {
-    host: databaseConfig.config.host,
+    host: databaseConfig.host, 
     dialect: 'mysql',
-    logging :false
+    logging: false,
   }
 );
-
+ 
 const checkDatabaseConnection = async () => {
   try {
     await sequelize.authenticate();
@@ -22,5 +21,5 @@ const checkDatabaseConnection = async () => {
     return { connected: false, message: 'Database connection failed', error };
   }
 };
-
+ 
 export { sequelize, checkDatabaseConnection };
